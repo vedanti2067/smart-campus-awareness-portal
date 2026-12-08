@@ -1,3 +1,4 @@
+import { auth, db } from "./firebase.js";
 function studentLogin() {
     const name = document.getElementById("studentName").value.trim();
     const id = document.getElementById("studentId").value.trim();
