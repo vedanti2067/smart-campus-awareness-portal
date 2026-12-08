@@ -128,30 +128,21 @@
     <p>© 2026 Smart Campus Awareness Portal</p>
 </footer>
 <script type="module" src="script.js"></script>
-
 <script type="module">
 import { db } from "./firebase.js";
-import {
-    collection,
-    getDocs,
-    query,
-    where
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { collection, getDocs }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const container = document.getElementById("eventsContainer");
 
 async function loadEvents() {
     try {
-        const q = query(
-            collection(db, "events"),
-            where("status", "==", "published")
-        );
+        const snapshot = await getDocs(collection(db, "events"));
 
-        const snapshot = await getDocs(q);
         container.innerHTML = "";
 
         if (snapshot.empty) {
-            container.textContent = "No published events available.";
+            container.textContent = "No events available.";
             return;
         }
 
@@ -178,13 +169,14 @@ async function loadEvents() {
         });
 
     } catch (error) {
-        console.error("Error loading events:", error);
+        console.error("Events error:", error);
         container.textContent = "Unable to load events.";
     }
 }
 
 loadEvents();
 </script>
+
 
 </body>
 </html>
