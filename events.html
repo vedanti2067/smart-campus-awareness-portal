@@ -147,6 +147,8 @@ async function loadEvents() {
 );
 
 const snapshot = await getDocs(q);
+        console.log("Events found:", snapshot.size);
+        
 
         container.innerHTML = "";
 
