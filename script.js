@@ -266,3 +266,8 @@ function displayCulturalRegistrations() {
 }
 
 displayCulturalRegistrations();
+
+window.studentLogin = studentLogin;
+window.registerEvent = registerEvent;
+window.showTour = showTour;
+window.showCulturalRegistration = showCulturalRegistration;
