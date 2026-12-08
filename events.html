@@ -178,7 +178,7 @@ const snapshot = await getDocs(q);
         });
 
     } catch (error) {
-        console.error("Events error:", error);
+        console.error("Events error:", error.code, error.message);
         container.textContent = "Unable to load events.";
     }
 }
