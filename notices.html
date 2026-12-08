@@ -99,6 +99,61 @@
 <footer>
     <p>© 2026 Smart Campus Awareness Portal</p>
 </footer>
+<script type="module">
+import { db } from "./firebase.js";
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+const container = document.getElementById("noticesContainer");
+
+async function loadNotices() {
+    try {
+        const q = query(
+            collection(db, "notices"),
+            where("status", "==", "published")
+        );
+
+        const snapshot = await getDocs(q);
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+            container.textContent = "No published notices available.";
+            return;
+        }
+
+        snapshot.forEach((doc) => {
+            const notice = doc.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = notice.title || "Notice";
+
+            const description = document.createElement("p");
+            description.textContent = notice.description || "";
+
+            const date = document.createElement("p");
+            date.textContent = "Date: " + (notice.date || "Not specified");
+
+            const category = document.createElement("p");
+            category.textContent = "Category: " + (notice.category || "General");
+
+            card.append(title, description, date, category);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Error loading notices:", error);
+        container.textContent = "Unable to load notices. Please try again later.";
+    }
+}
+
+loadNotices();
+</script>
 </body>
 </html>
