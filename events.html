@@ -34,126 +34,95 @@
     <div class="grid">
 
         <div class="card">
-    <h3>💻 FUSION 2026</h3>
+            <h3>💻 FUSION 2026</h3>
+            <p><strong>📅 Date:</strong> 9 October – 10 October 2026</p>
+            <p>A 24-hour international hackathon 🚀 where participants collaborate, innovate and develop creative technology solutions.</p>
+            <button onclick="registerEvent('FUSION 2026')">Register Now</button>
+        </div>
 
-    <p><strong>📅 Date:</strong> 9 October – 10 October 2026</p>
-
-    <p>
-        A 24-hour international hackathon 🚀
-        where participants collaborate, innovate and
-        develop creative technology solutions.
-    </p>
-
-    <button onclick="registerEvent('FUSION 2026')">
-        Register Now
-    </button>
-</div>
         <div class="card">
-    <h3>🎭 Cultural Fest</h3>
+            <h3>🎭 Cultural Fest</h3>
+            <p><strong>📅 Date:</strong> Revealing soon</p>
+            <p>Enjoy music, dance, drama and various cultural activities.</p>
 
-    <p><strong>📅 Date:</strong> Revealing soon</p>
-
-    <p>
-        Enjoy music, dance, drama and various cultural activities.
-    </p>
-
-    <button type="button" onclick="showCulturalRegistration()">
-        Register Now
-    </button>
-
-    <div id="culturalRegistration" style="display:none; margin-top:20px;">
-
-        <h3>🎭 Cultural Fest Registration</h3>
-
-        <form id="culturalForm">
-
-            <label>Student Name</label>
-            <input
-                type="text"
-                id="culturalName"
-                placeholder="Enter your name"
-                required
-            >
-
-            <label>Department</label>
-            <input
-                type="text"
-                id="culturalDepartment"
-                placeholder="Example: ENTC"
-                required
-            >
-
-            <label>Contact Number</label>
-            <input
-                type="tel"
-                id="culturalContact"
-                placeholder="Enter contact number"
-                required
-            >
-
-            <button type="submit">
-                Submit Registration
+            <button type="button" onclick="showCulturalRegistration()">
+                Register Now
             </button>
 
-        </form>
+            <div id="culturalRegistration" style="display:none; margin-top:20px;">
+                <h3>🎭 Cultural Fest Registration</h3>
 
-        <p id="culturalMessage" class="message"></p>
+                <form id="culturalForm">
+                    <label>Student Name</label>
+                    <input type="text" id="culturalName" placeholder="Enter your name" required>
 
-    </div>
-</div>
+                    <label>Department</label>
+                    <input type="text" id="culturalDepartment" placeholder="Example: ENTC" required>
+
+                    <label>Contact Number</label>
+                    <input type="tel" id="culturalContact" placeholder="Enter contact number" required>
+
+                    <button type="submit">Submit Registration</button>
+                </form>
+
+                <p id="culturalMessage" class="message"></p>
+            </div>
+        </div>
+
         <div class="card">
             <h3>🏆 Sports Day</h3>
             <p><strong>Date:</strong> 25 October 2026</p>
             <p>Participate in exciting inter-department sports activities.</p>
-            <button onclick="registerEvent('Sports Day')">
-                Register Now
-            </button>
+            <button onclick="registerEvent('Sports Day')">Register Now</button>
         </div>
 
     </div>
 
     <p id="eventMessage" class="message"></p>
-
 </section>
+
 <section>
     <h2>Latest Faculty Events</h2>
-
     <div class="grid" id="eventsContainer">
         <p>Loading events...</p>
     </div>
 </section>
+
 </main>
 
 <footer>
     <p>© 2026 Smart Campus Awareness Portal</p>
 </footer>
+
 <script type="module" src="script.js"></script>
+
 <script type="module">
 import { db } from "./firebase.js";
-import { collection, 
-        getDocs,
-       query, 
-       where
-       }from 
-    "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const container = document.getElementById("eventsContainer");
 
 async function loadEvents() {
     try {
         const q = query(
-    collection(db, "events"),
-    where("status", "==", "published")
-);
+            collection(db, "events"),
+            where("status", "==", "published")
+        );
 
-const snapshot = await getDocs(q);
+        const snapshot = await getDocs(q);
+
         console.log("Events found:", snapshot.size);
-        
 
         container.innerHTML = "";
 
         if (snapshot.empty) {
-            container.textContent = "No events available.";
+            container.textContent = "No published events available.";
             return;
         }
 
@@ -164,30 +133,29 @@ const snapshot = await getDocs(q);
             card.className = "card";
 
             const title = document.createElement("h3");
-            title.textContent = event.title || "Campus Event";
+            title.textContent = event.title || event.Title || "Campus Event";
 
             const description = document.createElement("p");
-            description.textContent = event.description || "";
+            description.textContent = event.description || event.Description || "";
 
             const date = document.createElement("p");
-            date.textContent = "Date: " + (event.date || "Not specified");
+            date.textContent = "Date: " + (event.date || event.Date || "Not specified");
 
             const venue = document.createElement("p");
-            venue.textContent = "Venue: " + (event.venue || "Not specified");
+            venue.textContent = "Venue: " + (event.venue || event.Venue || "Not specified");
 
             card.append(title, description, date, venue);
             container.appendChild(card);
         });
 
     } catch (error) {
-        console.error("Events error:", error.code, error.message);
-        container.textContent = "Unable to load events.";
+        console.error("Events error:", error);
+        container.textContent = "Unable to load events. Please try again.";
     }
 }
 
 loadEvents();
 </script>
-
 
 </body>
 </html>
