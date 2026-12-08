@@ -127,7 +127,64 @@
 <footer>
     <p>© 2026 Smart Campus Awareness Portal</p>
 </footer>
+<script type="module" src="script.js"></script>
 
-<script src="script.js"></script>
+<script type="module">
+import { db } from "./firebase.js";
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const container = document.getElementById("eventsContainer");
+
+async function loadEvents() {
+    try {
+        const q = query(
+            collection(db, "events"),
+            where("status", "==", "published")
+        );
+
+        const snapshot = await getDocs(q);
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+            container.textContent = "No published events available.";
+            return;
+        }
+
+        snapshot.forEach((doc) => {
+            const event = doc.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = event.title || "Campus Event";
+
+            const description = document.createElement("p");
+            description.textContent = event.description || "";
+
+            const date = document.createElement("p");
+            date.textContent = "Date: " + (event.date || "Not specified");
+
+            const venue = document.createElement("p");
+            venue.textContent = "Venue: " + (event.venue || "Not specified");
+
+            card.append(title, description, date, venue);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Error loading events:", error);
+        container.textContent = "Unable to load events.";
+    }
+}
+
+loadEvents();
+</script>
+
 </body>
 </html>
