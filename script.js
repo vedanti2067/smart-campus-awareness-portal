@@ -43,46 +43,41 @@ if (lostFoundForm) {
 
     const reportedItems = document.getElementById("reportedItems");
 
-    function displayReports() {
-
-        const reports =
-            JSON.parse(localStorage.getItem("lostFoundReports")) || [];
-
+  async function displayReports() {
+    try {
+        const snapshot = await getDocs(collection(db, "lost_found"));
         reportedItems.innerHTML = "";
 
-        if (reports.length === 0) {
-            reportedItems.innerHTML = `
-                <div class="card">
-                    <p>No reports submitted yet.</p>
-                </div>
-            `;
+        if (snapshot.empty) {
+            reportedItems.textContent = "No reports submitted yet.";
             return;
         }
 
-        reports.forEach(function(report) {
+        snapshot.forEach((reportDoc) => {
+            const report = reportDoc.data();
 
             const card = document.createElement("div");
             card.className = "card";
 
-            card.innerHTML = `
-                <h3>${report.status === "Lost Item" ? "🔴" : "🟢"} ${report.status}</h3>
+            const title = document.createElement("h3");
+            title.textContent = report.status + " - " + report.itemName;
 
-                <p><strong>Item:</strong> ${report.itemName}</p>
+            const details = document.createElement("p");
+            details.textContent =
+                "Location: " + report.location +
+                " | Description: " + report.description +
+                " | Contact: " + report.contact;
 
-                <p><strong>📍 Location:</strong> ${report.location}</p>
+            const date = document.createElement("p");
+            date.textContent = "Reported on: " + report.date;
 
-                <p><strong>📝 Description:</strong> ${report.description}</p>
-
-                <p><strong>📞 Contact:</strong> ${report.contact}</p>
-
-                <p class="small">
-                    Reported on: ${report.date}
-                </p>
-            `;
-
+            card.append(title, details, date);
             reportedItems.appendChild(card);
         });
+    } catch (error) {
+        reportedItems.textContent = "Error loading reports: " + error.message;
     }
+}
 
 
     lostFoundForm.addEventListener("submit", function(event) {
