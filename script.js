@@ -61,7 +61,7 @@ function registerEvent(eventName) {
 
             <p id="registrationMessage"></p>
         </div>
-    };
+    `;
 
     document.getElementById("eventRegistrationForm")
         .addEventListener("submit", async function(e) {
@@ -197,7 +197,6 @@ if (feedbackForm) {
         }
     });
 }
-}
 const surveyForm = document.getElementById("surveyForm");
 
 if (surveyForm) {
@@ -314,18 +313,4 @@ window.registerEvent = registerEvent;
 window.showTour = showTour;
 window.showCulturalRegistration = showCulturalRegistration;
 
-    registrations.forEach(function(registration, index) {
-
-        const card = document.createElement("div");
-
-        card.className = "card";
-
-        card.innerHTML = `
-            <h4>👤 ${registration.name}</h4>
-            <p><strong>Department:</strong> ${registration.department}</p>
-            <p class="small">
-                Registered on: ${registration.date}
-            </p>
-        `;
-
-        list.appendChild(card);
+    
