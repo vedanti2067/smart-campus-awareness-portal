@@ -345,3 +345,40 @@ card.append(editBtn, deleteBtn);
 onAuthStateChanged(auth, (user) => {
     if (user) loadEvents();
 });
+// LOAD EVENT REGISTRATIONS
+window.loadEventRegistrations = async function() {
+    const container = document.getElementById("manageEventRegistrations");
+
+    if (!container) return;
+
+    try {
+        const snapshot = await getDocs(collection(db, "event_registrations"));
+
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+            container.textContent = "No event registrations yet.";
+            return;
+        }
+
+        snapshot.forEach((registrationDoc) => {
+            const registration = registrationDoc.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            card.innerHTML = `
+                <h3>${registration.eventName}</h3>
+                <p>Name: ${registration.name}</p>
+                <p>Department: ${registration.department}</p>
+                <p>Year: ${registration.year}</p>
+                <p>Registered on: ${registration.date}</p>
+            `;
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent = "Error loading registrations: " + error.message;
+    }
+};
