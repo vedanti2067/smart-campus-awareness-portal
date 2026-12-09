@@ -34,7 +34,58 @@ function studentLogin() {
 
 function registerEvent(eventName) {
     const message = document.getElementById("eventMessage");
-    message.textContent = "✅ Registration successful for " + eventName + "!";
+
+    message.innerHTML = `
+        <div class="card">
+            <h2>🎉 Event Registration</h2>
+            <h3>${eventName}</h3>
+
+            <form id="eventRegistrationForm">
+                <label>Student Name</label>
+                <input type="text" id="regName" required>
+
+                <label>Department</label>
+                <input type="text" id="regDepartment" required>
+
+                <label>Year</label>
+                <select id="regYear" required>
+                    <option value="">Select Year</option>
+                    <option>First Year</option>
+                    <option>Second Year</option>
+                    <option>Third Year</option>
+                    <option>Final Year</option>
+                </select>
+
+                <button type="submit">Submit Registration</button>
+            </form>
+
+            <p id="registrationMessage"></p>
+        </div>
+    `;
+
+    document.getElementById("eventRegistrationForm")
+        .addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            try {
+                await addDoc(collection(db, "event_registrations"), {
+                    eventName: eventName,
+                    name: document.getElementById("regName").value,
+                    department: document.getElementById("regDepartment").value,
+                    year: document.getElementById("regYear").value,
+                    date: new Date().toLocaleString()
+                });
+
+                document.getElementById("registrationMessage").textContent =
+                    "✅ Registration submitted successfully!";
+
+                this.reset();
+
+            } catch (error) {
+                document.getElementById("registrationMessage").textContent =
+                    "Error: " + error.message;
+            }
+        });
 }
 
 const lostFoundForm = document.getElementById("lostFoundForm");
