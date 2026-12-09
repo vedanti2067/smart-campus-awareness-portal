@@ -386,7 +386,7 @@ window.loadEventRegistrations = async function() {
         container.textContent = "Error loading registrations: " + error.message;
     }
 };
-<!-- Manage Student Feedback -->
+
 <div class="card">
     <h2>💬 Manage Student Feedback</h2>
     <div id="manageFeedback">
