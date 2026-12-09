@@ -40,6 +40,7 @@ window.facultyLogin = async function () {
         loadEvents();
         loadLostFound();
         loadEventRegistrations();
+        loadFeedback();
 
     } catch (error) {
         message.textContent = "Login failed: " + error.message;
@@ -59,6 +60,7 @@ onAuthStateChanged(auth, async (user) => {
         loadEvents();
         loadLostFound();
         loadEventRegistrations();
+        loadFeedback();
     }
 });
 
