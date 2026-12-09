@@ -308,6 +308,32 @@ window.loadLostFound = async function() {
             contact.textContent = "Contact: " + report.contact;
 
             card.append(title, details, contact);
+            const editBtn = document.createElement("button");
+editBtn.textContent = "Edit";
+
+editBtn.onclick = async function () {
+    const newDescription = prompt("Enter updated description:", report.description);
+
+    if (newDescription === null) return;
+
+    await updateDoc(doc(db, "lost_found", reportDoc.id), {
+        description: newDescription
+    });
+
+    loadLostFound();
+};
+
+const deleteBtn = document.createElement("button");
+deleteBtn.textContent = "Delete";
+
+deleteBtn.onclick = async function () {
+    if (confirm("Delete this report?")) {
+        await deleteDoc(doc(db, "lost_found", reportDoc.id));
+        loadLostFound();
+    }
+};
+
+card.append(editBtn, deleteBtn);
             container.appendChild(card);
         });
 
