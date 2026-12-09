@@ -61,7 +61,7 @@ function registerEvent(eventName) {
 
             <p id="registrationMessage"></p>
         </div>
-    `;
+    };
 
     document.getElementById("eventRegistrationForm")
         .addEventListener("submit", async function(e) {
@@ -87,6 +87,7 @@ function registerEvent(eventName) {
             }
         });
 }
+window.registerEvent = registerEvent;
 
 const lostFoundForm = document.getElementById("lostFoundForm");
 
