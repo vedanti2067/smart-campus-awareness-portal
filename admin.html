@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎓 Faculty Admin Dashboard</h1>
+    <p>Manage Smart Campus Notices and Events</p>
+</header>
+
+<nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="notices.html">📢 Notices</a>
+    <a href="events.html">🎉 Events</a>
+    <a href="dashboard.html">Student Dashboard</a>
+</nav>
+
+<main class="dashboard">
+
+    <div class="card" id="loginSection">
+        <h2>Faculty Login</h2>
+
+        <input type="email" id="facultyEmail" placeholder="Faculty Email">
+        <input type="password" id="facultyPassword" placeholder="Password">
+
+        <button onclick="facultyLogin()">Login</button>
+        <p id="loginMessage"></p>
+    </div>
+
+    <div id="adminSection" style="display:none;">
+
+        <div class="card">
+            <h2>Welcome, Faculty!</h2>
+            <p>You can manage campus notices and events here.</p>
+            <button onclick="facultyLogout()">Logout</button>
+        </div>
+
+        <div class="card">
+            <h2>📢 Add New Notice</h2>
+
+            <input type="text" id="noticeTitle" placeholder="Notice Title">
+            <textarea id="noticeDescription" placeholder="Notice Description"></textarea>
+            <input type="text" id="noticeDate" placeholder="Date">
+            <input type="text" id="noticeCategory" placeholder="Category">
+
+            <button onclick="addNotice()">Publish Notice</button>
+            <p id="noticeMessage"></p>
+        </div>
+
+        <div class="card">
+            <h2>🎉 Add New Event</h2>
+
+            <input type="text" id="eventTitle" placeholder="Event Title">
+            <textarea id="eventDescription" placeholder="Event Description"></textarea>
+            <input type="text" id="eventDate" placeholder="Event Date">
+            <input type="text" id="eventVenue" placeholder="Event Venue">
+
+            <button onclick="addEvent()">Publish Event</button>
+            <p id="eventMessage"></p>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Smart Campus Awareness Portal</p>
+</footer>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>
