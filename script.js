@@ -172,19 +172,30 @@ function showTour(place) {
 const feedbackForm = document.getElementById("feedbackForm");
 
 if (feedbackForm) {
-    feedbackForm.addEventListener("submit", function(event) {
+    feedbackForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
         const name = document.getElementById("feedbackName").value.trim();
         const type = document.getElementById("feedbackType").value;
+        const feedback = document.getElementById("feedbackText").value.trim();
         const message = document.getElementById("feedbackMessage");
 
-        message.textContent =
-            "✅ Thank you, " + name + "! Your " + type.toLowerCase() +
-            " has been submitted successfully.";
+        try {
+            await addDoc(collection(db, "feedback"), {
+                name: name,
+                type: type,
+                message: feedback,
+                date: new Date().toLocaleString()
+            });
 
-        feedbackForm.reset();
+            message.textContent = "✅ Feedback submitted successfully!";
+            feedbackForm.reset();
+
+        } catch (error) {
+            message.textContent = "Error: " + error.message;
+        }
     });
+}
 }
 const surveyForm = document.getElementById("surveyForm");
 
