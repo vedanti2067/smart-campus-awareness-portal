@@ -187,3 +187,87 @@ window.deleteNotice = async function (id) {
         alert("Unable to delete notice: " + error.message);
     }
 };
+// LOAD EXISTING EVENTS
+async function loadEvents() {
+    const container = document.getElementById("manageEvents");
+    if (!container) return;
+
+    try {
+        const snapshot = await getDocs(collection(db, "events"));
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+            container.textContent = "No events available.";
+            return;
+        }
+
+        snapshot.forEach((eventDoc) => {
+            const event = eventDoc.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = event.title || "Campus Event";
+
+            const description = document.createElement("p");
+            description.textContent = event.description || "";
+
+            const date = document.createElement("p");
+            date.textContent = "Date: " + (event.date || "Not specified");
+
+            const edit = document.createElement("button");
+            edit.textContent = "Edit";
+            edit.onclick = () => editEvent(eventDoc.id, event);
+
+            const del = document.createElement("button");
+            del.textContent = "Delete";
+            del.onclick = () => deleteEvent(eventDoc.id);
+
+            card.append(title, description, date, edit, del);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent = "Unable to load events: " + error.message;
+    }
+}
+
+window.editEvent = async function(id, event) {
+    const title = prompt("Enter event title:", event.title || "");
+    if (title === null) return;
+
+    const description = prompt("Enter description:", event.description || "");
+    if (description === null) return;
+
+    const date = prompt("Enter event date:", event.date || "");
+    if (date === null) return;
+
+    try {
+        await updateDoc(doc(db, "events", id), {
+            title,
+            description,
+            date
+        });
+        alert("Event updated!");
+        loadEvents();
+    } catch (error) {
+        alert(error.message);
+    }
+};
+
+window.deleteEvent = async function(id) {
+    if (!confirm("Delete this event?")) return;
+
+    try {
+        await deleteDoc(doc(db, "events", id));
+        alert("Event deleted!");
+        loadEvents();
+    } catch (error) {
+        alert(error.message);
+    }
+};
+
+onAuthStateChanged(auth, (user) => {
+    if (user) loadEvents();
+});
