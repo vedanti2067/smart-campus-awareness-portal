@@ -37,6 +37,7 @@ window.facultyLogin = async function () {
         document.getElementById("loginSection").style.display = "none";
         document.getElementById("adminSection").style.display = "block";
         loadNotices();
+        loadEvents();
 
     } catch (error) {
         message.textContent = "Login failed: " + error.message;
@@ -53,6 +54,7 @@ onAuthStateChanged(auth, async (user) => {
         document.getElementById("loginSection").style.display = "none";
         document.getElementById("adminSection").style.display = "block";
         loadNotices();
+        loadEvents();
     }
 });
 
