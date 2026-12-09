@@ -1,4 +1,9 @@
 import { auth, db } from "./firebase.js";
+import {
+    collection,
+    addDoc,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 function studentLogin() {
     const name = document.getElementById("studentName").value.trim();
     const id = document.getElementById("studentId").value.trim();
