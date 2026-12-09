@@ -80,8 +80,7 @@ if (lostFoundForm) {
 }
 
 
-    lostFoundForm.addEventListener("submit", function(event) {
-
+    lostFoundForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
         const status =
@@ -113,8 +112,18 @@ if (lostFoundForm) {
         };
 
 
-        const reports =
-            JSON.parse(localStorage.getItem("lostFoundReports")) || [];
+      try {
+    await addDoc(collection(db, "lost_found"), newReport);
+
+    message.textContent =
+        "✅ " + status + " report submitted successfully!";
+
+    lostFoundForm.reset();
+    displayReports();
+
+} catch (error) {
+    message.textContent = "Error: " + error.message;
+}  
 
         reports.unshift(newReport);
 
