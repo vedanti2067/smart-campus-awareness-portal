@@ -387,12 +387,7 @@ window.loadEventRegistrations = async function() {
     }
 };
 
-<div class="card">
-    <h2>💬 Manage Student Feedback</h2>
-    <div id="manageFeedback">
-        <p>Loading feedback...</p>
-    </div>
-</div>
+
 // LOAD STUDENT FEEDBACK
 window.loadFeedback = async function() {
     const container = document.getElementById("manageFeedback");
