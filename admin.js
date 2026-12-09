@@ -2,17 +2,21 @@ import { auth, db } from "./firebase.js";
 
 import {
     signInWithEmailAndPassword,
-    signOut
+    signOut,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
     collection,
     addDoc,
     doc,
-    getDoc
+    getDoc,
+    getDocs,
+    updateDoc,
+    deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Faculty Login
+// FACULTY LOGIN
 window.facultyLogin = async function () {
     const email = document.getElementById("facultyEmail").value;
     const password = document.getElementById("facultyPassword").value;
@@ -20,9 +24,7 @@ window.facultyLogin = async function () {
 
     try {
         const result = await signInWithEmailAndPassword(auth, email, password);
-
-        const adminRef = doc(db, "admins", result.user.uid);
-        const adminSnap = await getDoc(adminRef);
+        const adminSnap = await getDoc(doc(db, "admins", result.user.uid));
 
         if (!adminSnap.exists() || adminSnap.data().role !== "admin") {
             await signOut(auth);
@@ -32,19 +34,33 @@ window.facultyLogin = async function () {
 
         document.getElementById("loginSection").style.display = "none";
         document.getElementById("adminSection").style.display = "block";
+        loadNotices();
 
     } catch (error) {
         message.textContent = "Login failed: " + error.message;
     }
 };
 
-// Faculty Logout
+// CHECK LOGIN
+onAuthStateChanged(auth, async (user) => {
+    if (!user) return;
+
+    const adminSnap = await getDoc(doc(db, "admins", user.uid));
+
+    if (adminSnap.exists() && adminSnap.data().role === "admin") {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("adminSection").style.display = "block";
+        loadNotices();
+    }
+});
+
+// LOGOUT
 window.facultyLogout = async function () {
     await signOut(auth);
     location.reload();
 };
 
-// Add Notice
+// ADD NOTICE
 window.addNotice = async function () {
     const message = document.getElementById("noticeMessage");
 
@@ -58,13 +74,14 @@ window.addNotice = async function () {
         });
 
         message.textContent = "Notice published successfully!";
+        loadNotices();
 
     } catch (error) {
         message.textContent = "Error: " + error.message;
     }
 };
 
-// Add Event
+// ADD EVENT
 window.addEvent = async function () {
     const message = document.getElementById("eventMessage");
 
@@ -81,5 +98,92 @@ window.addEvent = async function () {
 
     } catch (error) {
         message.textContent = "Error: " + error.message;
+    }
+};
+
+// LOAD EXISTING NOTICES
+async function loadNotices() {
+    const container = document.getElementById("manageNotices");
+    if (!container) return;
+
+    container.innerHTML = "Loading notices...";
+
+    try {
+        const q = await getDocs(
+            collection(db, "notices")
+        );
+
+        container.innerHTML = "";
+
+        if (q.empty) {
+            container.textContent = "No notices available.";
+            return;
+        }
+
+        q.forEach((item) => {
+            const notice = item.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = notice.title || "Untitled Notice";
+
+            const description = document.createElement("p");
+            description.textContent = notice.description || "";
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+            editButton.onclick = () => editNotice(item.id, notice);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.onclick = () => deleteNotice(item.id);
+
+            card.append(title, description, editButton, deleteButton);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent = "Unable to load notices: " + error.message;
+    }
+}
+
+// EDIT NOTICE
+window.editNotice = async function (id, notice) {
+    const title = prompt("Enter notice title:", notice.title || "");
+    if (title === null) return;
+
+    const description = prompt(
+        "Enter notice description:",
+        notice.description || ""
+    );
+    if (description === null) return;
+
+    try {
+        await updateDoc(doc(db, "notices", id), {
+            title: title,
+            description: description
+        });
+
+        alert("Notice updated successfully!");
+        loadNotices();
+
+    } catch (error) {
+        alert("Unable to update notice: " + error.message);
+    }
+};
+
+// DELETE NOTICE
+window.deleteNotice = async function (id) {
+    if (!confirm("Are you sure you want to delete this notice?")) return;
+
+    try {
+        await deleteDoc(doc(db, "notices", id));
+        alert("Notice deleted successfully!");
+        loadNotices();
+
+    } catch (error) {
+        alert("Unable to delete notice: " + error.message);
     }
 };
