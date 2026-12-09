@@ -38,6 +38,7 @@ window.facultyLogin = async function () {
         document.getElementById("adminSection").style.display = "block";
         loadNotices();
         loadEvents();
+        loadLostFound();
 
     } catch (error) {
         message.textContent = "Login failed: " + error.message;
@@ -55,6 +56,7 @@ onAuthStateChanged(auth, async (user) => {
         document.getElementById("adminSection").style.display = "block";
         loadNotices();
         loadEvents();
+        loadLostFound();
     }
 });
 
@@ -270,6 +272,47 @@ window.deleteEvent = async function(id) {
         loadEvents();
     } catch (error) {
         alert(error.message);
+    }
+};
+// LOAD LOST AND FOUND REPORTS
+window.loadLostFound = async function() {
+    const container = document.getElementById("manageLostFound");
+
+    if (!container) return;
+
+    try {
+        const snapshot = await getDocs(collection(db, "lost_found"));
+
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+            container.textContent = "No reports available.";
+            return;
+        }
+
+        snapshot.forEach((reportDoc) => {
+            const report = reportDoc.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = report.status + " - " + report.itemName;
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Location: " + report.location +
+                " | Description: " + report.description;
+
+            const contact = document.createElement("p");
+            contact.textContent = "Contact: " + report.contact;
+
+            card.append(title, details, contact);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent = "Error loading reports: " + error.message;
     }
 };
 
