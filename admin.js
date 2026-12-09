@@ -197,7 +197,8 @@ async function loadEvents() {
     if (!container) return;
 
     try {
-        const snapshot = await getDocs(collection(db, "events"));
+        const q = query(collection(db, "events"), where("status", "==", "published"));
+const snapshot = await getDocs(q);
         container.innerHTML = "";
 
         if (snapshot.empty) {
