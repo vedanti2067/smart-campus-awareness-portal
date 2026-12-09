@@ -393,3 +393,41 @@ window.loadEventRegistrations = async function() {
         <p>Loading feedback...</p>
     </div>
 </div>
+// LOAD STUDENT FEEDBACK
+window.loadFeedback = async function() {
+    const container = document.getElementById("manageFeedback");
+    if (!container) return;
+
+    try {
+        const snapshot = await getDocs(collection(db, "feedback"));
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+            container.textContent = "No feedback submitted yet.";
+            return;
+        }
+
+        snapshot.forEach((feedbackDoc) => {
+            const feedback = feedbackDoc.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = feedback.type || "Feedback";
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Name: " + (feedback.name || "Anonymous") +
+                " | Message: " + (feedback.message || "");
+
+            const date = document.createElement("p");
+            date.textContent = "Submitted on: " + (feedback.date || "");
+
+            card.append(title, details, date);
+            container.appendChild(card);
+        });
+    } catch (error) {
+        container.textContent = "Error loading feedback: " + error.message;
+    }
+};
