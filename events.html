@@ -144,7 +144,14 @@ async function loadEvents() {
             const venue = document.createElement("p");
             venue.textContent = "Venue: " + (event.venue || event.Venue || "Not specified");
 
-            card.append(title, description, date, venue);
+            const registerBtn = document.createElement("button");
+registerBtn.textContent = "Register Now";
+
+registerBtn.onclick = function () {
+    registerEvent(event.title || event.Title || "Campus Event");
+};
+
+card.append(title, description, date, venue, registerBtn);
             container.appendChild(card);
         });
 
