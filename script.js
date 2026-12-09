@@ -80,66 +80,36 @@ if (lostFoundForm) {
 }
 
 
-    lostFoundForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
+lostFoundForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-        const status =
-            document.getElementById("itemStatus").value;
+    const status = document.getElementById("itemStatus").value;
+    const itemName = document.getElementById("itemName").value.trim();
+    const location = document.getElementById("itemLocation").value.trim();
+    const description = document.getElementById("itemDescription").value.trim();
+    const contact = document.getElementById("contactNumber").value.trim();
+    const message = document.getElementById("lostFoundMessage");
 
-        const itemName =
-            document.getElementById("itemName").value.trim();
+    const newReport = {
+        status,
+        itemName,
+        location,
+        description,
+        contact,
+        date: new Date().toLocaleString()
+    };
 
-        const location =
-            document.getElementById("itemLocation").value.trim();
+    try {
+        await addDoc(collection(db, "lost_found"), newReport);
 
-        const description =
-            document.getElementById("itemDescription").value.trim();
-
-        const contact =
-            document.getElementById("contactNumber").value.trim();
-
-        const message =
-            document.getElementById("lostFoundMessage");
-
-
-        const newReport = {
-            status: status,
-            itemName: itemName,
-            location: location,
-            description: description,
-            contact: contact,
-            date: new Date().toLocaleString()
-        };
-
-
-      try {
-    await addDoc(collection(db, "lost_found"), newReport);
-
-    message.textContent =
-        "✅ " + status + " report submitted successfully!";
-
-    lostFoundForm.reset();
-    displayReports();
-
-} catch (error) {
-    message.textContent = "Error: " + error.message;
-}  
-
-        reports.unshift(newReport);
-
-        localStorage.setItem(
-            "lostFoundReports",
-            JSON.stringify(reports)
-        );
-
-
-        message.textContent =
-            "✅ " + status + " report submitted successfully!";
-
+        message.textContent = "✅ Report submitted successfully!";
         lostFoundForm.reset();
-
         displayReports();
-    });
+
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+    }
+});
 
 
     displayReports();
