@@ -192,8 +192,9 @@ if (feedbackForm) {
             message.textContent = "✅ Feedback submitted successfully!";
             feedbackForm.reset();
 
-        } catch (error) {
-            message.textContent = "Error: " + error.message;
+       } catch (error) {
+            console.error("Feedback error:", error);
+            message.textContent = error.code + ": " + error.message;
         }
     });
 }
